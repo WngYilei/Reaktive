@@ -1,14 +1,28 @@
 buildscript {
-    ext.reaktive_version = '2.3.0'
+    ext.reaktive_version = '2.3.1-KBA-001'
     ext.reaktive_group_id = 'com.badoo.reaktive'
+    repositories {
+        maven { url 'https://mirrors.tencent.com/nexus/repository/maven-tencent' }
+        maven { url 'https://mirrors.tencent.com/nexus/repository/maven-public' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21-KBA-005"
+        classpath "com.android.tools.build:gradle:8.9.2"
+    }
 }
 
 plugins {
-    id 'binary-compatibility-configuration'
+    // TODO: Re-enable when binary-compatibility-validator supports ohosArm64 target
+    // id 'binary-compatibility-configuration'
 }
 
 allprojects {
     repositories {
+        maven { url 'https://mirrors.tencent.com/nexus/repository/maven-tencent' }
+        maven { url 'https://mirrors.tencent.com/nexus/repository/maven-public' }
         google()
         mavenCentral()
     }

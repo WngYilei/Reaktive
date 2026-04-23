@@ -54,6 +54,7 @@ class MppConfigurationPlugin : Plugin<Project> {
         setupWasmJsTarget(project)
         setupLinuxX64Target(project)
         setupIosTargets(project)
+        setupOhosTargets(project)
 
         project.kotlin {
             sourceSets {
@@ -99,8 +100,14 @@ class MppConfigurationPlugin : Plugin<Project> {
                 maybeCreate("linuxCommonMain").dependsOn(getByName("nativeCommonMain"))
                 maybeCreate("linuxCommonTest").dependsOn(getByName("nativeCommonTest"))
 
+                maybeCreate("ohosCommonMain").dependsOn(getByName("nativeCommonMain"))
+                maybeCreate("ohosCommonTest").dependsOn(getByName("nativeCommonTest"))
+
                 maybeCreate("linuxX64Main").dependsOn(getByName("linuxCommonMain"))
                 maybeCreate("linuxX64Test").dependsOn(getByName("linuxCommonTest"))
+
+                maybeCreate("ohosArm64Main").dependsOn(getByName("ohosCommonMain"))
+                maybeCreate("ohosArm64Test").dependsOn(getByName("ohosCommonTest"))
 
                 maybeCreate("jvmNativeCommonMain").dependsOn(getByName("commonMain"))
                 maybeCreate("jvmNativeCommonTest").dependsOn(getByName("commonTest"))
@@ -236,6 +243,12 @@ class MppConfigurationPlugin : Plugin<Project> {
         project.kotlin {
             linuxX64 {
             }
+        }
+    }
+
+    private fun setupOhosTargets(project: Project) {
+        project.kotlin {
+            ohosArm64()
         }
     }
 

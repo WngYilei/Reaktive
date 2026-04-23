@@ -1,8 +1,21 @@
 pluginManagement {
     repositories {
+        maven("https://mirrors.tencent.com/nexus/repository/maven-tencent")
+        maven("https://mirrors.tencent.com/nexus/repository/maven-public")
         google()
         mavenCentral()
         gradlePluginPortal()
+    }
+    resolutionStrategy {
+        eachPlugin {
+            val id = requested.id.id
+            if (id == "com.github.johnrengelman.shadow") {
+                useModule("gradle.plugin.com.github.johnrengelman:shadow:7.1.2")
+            }
+            if (id == "me.champeau.jmh") {
+                useModule("me.champeau.jmh:jmh-gradle-plugin:0.7.0")
+            }
+        }
     }
 }
 
